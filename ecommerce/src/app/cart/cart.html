@@ -1,0 +1,29 @@
+<h1>Shopping Cart</h1>
+
+@for (item of items(); track item.id) {
+
+  <div>
+    <img [src]="item.image" width="150">
+
+    <h3>{{item.name}}</h3>
+    <p>Price: {{item.price}} JD</p>
+
+    <button (click)="decrease(item)">-</button>
+
+    <span>{{item.quantity}}</span>
+
+    <button (click)="increase(item)">+</button>
+
+    <p>Subtotal: {{item.price * item.quantity}} JD</p>
+
+    <button (click)="remove(item.id)">Remove</button>
+  </div>
+
+  <hr>
+}
+
+<h2>Total: {{total()}} JD</h2>
+
+<button routerLink="/checkout" [disabled]="items().length === 0">
+  Proceed to Checkout
+</button>

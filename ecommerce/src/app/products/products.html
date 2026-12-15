@@ -1,0 +1,69 @@
+<input placeholder="Search" [(ngModel)]="search">
+
+<select [(ngModel)]="color">
+  <option value="">All Colors</option>
+  <option>Black</option>
+  <option>White</option>
+  <option>Red</option>
+  <option>Blue</option>
+</select>
+
+<input type="number" placeholder="Min Price" [(ngModel)]="minPrice">
+<input type="number" placeholder="Max Price" [(ngModel)]="maxPrice">
+
+<label>
+  <input type="checkbox" [(ngModel)]="available">
+  Available Only
+</label>
+
+<label>
+  <input type="checkbox" [(ngModel)]="discounted">
+  Discounted Only
+</label>
+
+<select [(ngModel)]="sort">
+  <option value="">Sort By</option>
+  <option value="low">Lowest to Highest</option>
+  <option value="high">Highest to Lowest</option>
+</select>
+<br><br>
+    
+    
+    
+    
+    
+    
+    
+    @for(bag of filterProducts(bags()); track bag.id)
+    {
+    <div class="cards" routerLink= '/products/Bags/{{bag.id}}' >
+    
+        <img [src] ="bag.image">
+        <p>{{bag.name}}</p>
+        <p>{{bag.description}}</p>
+        <p>{{bag.price}}</p>
+        <p>{{bag.color}}</p>
+        
+        <p>{{bag.isAvailable}}</p>
+        <p>{{bag.discount}}</p>
+    
+    </div>
+    }
+
+    @for(shoe of filterProducts(shoes()); track shoe.id)
+    {
+    <div class="cards" routerLink= '/products/Shoes/{{shoe.id}}'>
+    
+        <img [src] ="shoe.image">
+        <p>{{shoe.name}}</p>
+        <p>{{shoe.description}}</p>
+        <p>{{shoe.price}}</p>
+        <p>{{shoe.color}}</p>
+        
+        <p>{{shoe.isAvailable}}</p>
+        <p>{{shoe.discount}}</p>
+    </div>
+
+    }
+
+        <button routerLink="/cart">View Cart</button>

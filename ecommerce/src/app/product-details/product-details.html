@@ -1,0 +1,19 @@
+@if (product(); as item) {
+  <img [src]="item.image">
+  <h2>{{item.name}}</h2>
+  <p>{{item.description}}</p>
+  <p>{{item.price}}</p>
+  <p>{{item.color}}</p>
+  <p>{{item.isAvailable}}</p>
+  <p>{{item.discount}}</p>
+
+  <button (click)="decrease()">-</button>
+
+  <span>{{quantity}}</span>
+
+  <button (click)="increase()">+</button>
+
+  <button (click)="addToCart(item)" [disabled]="!item.isAvailable">
+    Add to Cart
+  </button>
+}
